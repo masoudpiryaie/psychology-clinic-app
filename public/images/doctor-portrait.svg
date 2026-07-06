@@ -1,0 +1,17 @@
+<svg width="720" height="860" viewBox="0 0 720 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="860" rx="56" fill="#F7F8FA"/>
+  <circle cx="140" cy="120" r="110" fill="#6DDCCF" fill-opacity="0.35"/>
+  <circle cx="610" cy="150" r="130" fill="#B39DDB" fill-opacity="0.32"/>
+  <circle cx="574" cy="720" r="170" fill="#4A90E2" fill-opacity="0.18"/>
+  <rect x="88" y="108" width="544" height="668" rx="44" fill="white" fill-opacity="0.74"/>
+  <path d="M222 675c15-101 82-158 139-158s125 57 139 158" fill="#4A90E2" fill-opacity="0.22"/>
+  <circle cx="361" cy="357" r="112" fill="#F1D4C6"/>
+  <path d="M244 348c-5-81 40-151 118-151 79 0 123 70 117 151-35-55-79-76-117-76s-83 21-118 76Z" fill="#30445A"/>
+  <path d="M267 655c23-78 76-121 94-121 19 0 71 43 94 121" fill="white"/>
+  <path d="M286 655c22-60 62-87 75-87s53 27 75 87" fill="#6DDCCF" fill-opacity="0.55"/>
+  <rect x="122" y="632" width="120" height="42" rx="21" fill="#4A90E2" fill-opacity="0.13"/>
+  <rect x="480" y="244" width="96" height="36" rx="18" fill="#B39DDB" fill-opacity="0.28"/>
+  <rect x="486" y="292" width="72" height="22" rx="11" fill="#6DDCCF" fill-opacity="0.38"/>
+  <text x="360" y="738" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#30445A">Doctor Photo</text>
+  <text x="360" y="780" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#6B7280">Replace with real image</text>
+</svg>

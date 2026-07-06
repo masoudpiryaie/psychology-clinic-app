@@ -1,0 +1,67 @@
+import Link from "next/link";
+import { Brain, CalendarPlus, ClipboardList, Home, LayoutDashboard, UserRound } from "lucide-react";
+import { BottomNav } from "@/components/layout/bottom-nav";
+import { createClient } from "@/lib/supabase/server";
+
+async function getDashboardHref() {
+  const supabase = await createClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+
+  if (!user) return null;
+
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  if (profile?.role === "doctor") return "/doctor/dashboard";
+  if (profile?.role === "admin") return "/admin";
+  return null;
+}
+
+export async function AppShell({ children }: { children: React.ReactNode }) {
+  const dashboardHref = await getDashboardHref();
+  const links = [
+    { href: "/", label: "خانه", icon: Home },
+    { href: "/book", label: "رزرو", icon: CalendarPlus },
+    { href: "/tests", label: "تست‌ها", icon: ClipboardList },
+    { href: "/profile", label: "پروفایل", icon: UserRound },
+    ...(dashboardHref ? [{ href: dashboardHref, label: "داشبورد", icon: LayoutDashboard }] : [])
+  ];
+
+  return (
+    <div className="min-h-screen safe-gradient">
+      <header className="sticky top-0 z-40 border-b border-white/70 bg-background/80 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/80">
+        <div className="container flex h-16 items-center gap-4 md:h-20">
+          <nav className="hidden items-center gap-2 md:flex">
+            {links.map((link) => {
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold text-muted-foreground transition hover:bg-white/75 hover:text-foreground dark:hover:bg-white/10"
+                >
+                  <Icon className="h-4 w-4" />
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <Link
+            href="/"
+            className="mr-auto flex items-center gap-3 rounded-3xl bg-white/70 px-3 py-2 font-bold shadow-soft transition hover:bg-white dark:bg-white/5 dark:hover:bg-white/10"
+            aria-label="MindCare Clinic home"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary md:h-11 md:w-11">
+              <Brain className="h-5 w-5 md:h-6 md:w-6" />
+            </span>
+            <span className="hidden text-sm md:inline">MindCare Clinic</span>
+          </Link>
+        </div>
+      </header>
+
+      <main className="container pb-28 pt-5 md:pb-12 md:pt-8">{children}</main>
+      <BottomNav dashboardHref={dashboardHref} />
+    </div>
+  );
+}
