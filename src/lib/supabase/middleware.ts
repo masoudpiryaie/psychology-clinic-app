@@ -1,17 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+
 type CookieToSet = {
   name: string;
   value: string;
   options?: Parameters<NextResponse["cookies"]["set"]>[2];
 };
-const protectedRoutes = [
-  "/dashboard",
-  "/profile",
-  "/book",
-  "/admin",
-  "/doctor",
-];
+
+const protectedRoutes = ["/dashboard", "/profile", "/book", "/admin", "/doctor"];
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -25,25 +21,21 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet: CookieToSet[]) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value),
-          );
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
           supabaseResponse = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options),
+            supabaseResponse.cookies.set(name, value, options)
           );
-        },
-      },
-    },
+        }
+      }
+    }
   );
 
   const {
-    data: { user },
+    data: { user }
   } = await supabase.auth.getUser();
 
-  const isProtected = protectedRoutes.some((route) =>
-    request.nextUrl.pathname.startsWith(route),
-  );
+  const isProtected = protectedRoutes.some((route) => request.nextUrl.pathname.startsWith(route));
   if (isProtected && !user) {
     const url = request.nextUrl.clone();
     url.pathname = "/auth/login";
